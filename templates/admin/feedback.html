@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block title %}User Feedback{% endblock %}
+{% block content %}
+<h2 class="mb-4">User Feedback</h2>
+{% for item in feedback_list %}
+<div class="card mb-3">
+<div class="card-body">
+<h5>{{ item.subject }}</h5>
+<p class="text-muted">By: {{ item.username }} | Category: {{ item.category }}</p>
+<p>{{ item.message }}</p>
+<span class="badge bg-warning">Rating: {{ item.rating }}/5</span>
+<p class="small text-muted mt-2">{{ item.created_at.strftime('%b %d, %Y') if item.created_at else 'N/A' }}</p>
+</div>
+</div>
+{% endfor %}
+{% endblock %}

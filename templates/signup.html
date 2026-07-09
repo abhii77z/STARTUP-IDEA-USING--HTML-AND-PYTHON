@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - SIV Startup Idea Validator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modern_home.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <!-- Background decorations -->
+    <div class="bg-curve curve-1"></div>
+    <div class="bg-curve curve-2"></div>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="{{ url_for('home') }}" class="auth-logo">SIV.</a>
+            <h2 class="auth-title">Create your account</h2>
+            <p class="auth-subtitle">Join other founders validating their ideas today.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('signup') }}">
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input type="text" class="form-input" id="name" name="name" required>
+                </div>
+                
+                <div class="col-md-6 form-group">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" class="form-input" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label for="contact" class="form-label">Contact Number</label>
+                    <input type="text" class="form-input" id="contact" name="contact" placeholder="+1 (555) 000-0000">
+                </div>
+                
+                <div class="col-md-6 form-group">
+                    <label for="username" class="form-label">Username *</label>
+                    <input type="text" class="form-input" id="username" name="username" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="address" class="form-label">Location / Address</label>
+                <input type="text" class="form-input" id="address" name="address" placeholder="Berlin, Germany">
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label for="password" class="form-label">Password *</label>
+                    <input type="password" class="form-input" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                
+                <div class="col-md-6 form-group">
+                    <label for="confirm_password" class="form-label">Confirm Password *</label>
+                    <input type="password" class="form-input" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-auth">
+                Create Account
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

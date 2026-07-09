@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Login - SIV Startup Idea Validator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modern_home.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <!-- Background decorations -->
+    <div class="bg-curve curve-1"></div>
+    <div class="bg-curve curve-2"></div>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="{{ url_for('home') }}" class="auth-logo">SIV.</a>
+            <h2 class="auth-title">Welcome back</h2>
+            <p class="auth-subtitle">Log in to your account to continue.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-input" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-input" id="password" name="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-auth">
+                Log In
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a>
+        </div>
+        
+        <div class="auth-footer" style="margin-top: 15px; font-size: 0.85rem;">
+            <a href="{{ url_for('home') }}" style="color: var(--text-gray); font-weight: 400;">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

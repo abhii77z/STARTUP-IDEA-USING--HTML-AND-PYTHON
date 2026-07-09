@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}SIV - Expert Startup Idea Validation{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modern_home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+<nav class="navbar-modern">
+    <div class="logo">SIV.</div>
+    <div class="nav-links">
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('signup') }}" class="btn-contact">Sign Up</a>
+    </div>
+</nav>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+    <div class="ticker">
+        <span>Idea Validation</span>
+        <span>Expert Reviews</span>
+        <span>Market Analysis</span>
+        <span>Scalability Check</span>
+        <span>Business Modeling</span>
+        <span>Feasibility Study</span>
+        <span>Idea Validation</span>
+        <span>Expert Reviews</span>
+        <span>Market Analysis</span>
+        <span>Scalability Check</span>
+        <span>Business Modeling</span>
+        <span>Feasibility Study</span>
+        <!-- Duplicated for seamless loop -->
+        <span>Idea Validation</span>
+        <span>Expert Reviews</span>
+        <span>Market Analysis</span>
+        <span>Scalability Check</span>
+        <span>Business Modeling</span>
+        <span>Feasibility Study</span>
+        <span>Idea Validation</span>
+        <span>Expert Reviews</span>
+        <span>Market Analysis</span>
+        <span>Scalability Check</span>
+        <span>Business Modeling</span>
+        <span>Feasibility Study</span>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero-wrapper">
+    <!-- Background decorations -->
+    <div class="bg-curve curve-1"></div>
+    <div class="bg-curve curve-2"></div>
+
+
+
+    <div class="badge-new-projects">• Currently Accepting New Ideas</div>
+
+    <h1 class="hero-title">
+        Intelligent <span class="accent">Validation</span> for<br>
+        Digital-First <span class="accent">Startup Ideas</span><br>
+        Built for Innovators
+    </h1>
+
+    <p class="hero-subtitle">
+        We help entrepreneurs validate, refine, and scale their startup concepts with 
+        expert human feedback and data-driven market insights — delivered with clarity.
+    </p>
+
+    <a href="{{ url_for('signup') }}" class="btn-view-plans">Get Started Now</a>
+</div>
+
+{% endblock %}
+

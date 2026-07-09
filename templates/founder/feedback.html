@@ -1,0 +1,79 @@
+{% extends "founder/base.html" %}
+
+{% block title %}Submit Feedback{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="margin-bottom: 35px;">
+        <h1 style="font-size: 28px; font-weight: 800; color: #ffffff; margin: 0 0 5px 0;">Help Us Improve 💬</h1>
+        <p style="font-size: 14px; color: #94a3b8; margin: 0;">Share your thoughts, report bugs, or request features.</p>
+    </div>
+    
+    <div class="section-card">
+        <form method="POST">
+            <div class="mb-4">
+                <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Feedback Category</label>
+                <select name="category" class="form-select" style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                    <option value="General">General Inquiry</option>
+                    <option value="Feature Request">✨ Feature Request</option>
+                    <option value="Bug Report">🐛 Bug Report</option>
+                    <option value="UI/UX">🎨 UI / UX Feedback</option>
+                </select>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Subject</label>
+                <input type="text" name="subject" class="form-control" required placeholder="Brief summary of your feedback..." style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Rate your experience</label>
+                <div style="display: flex; gap: 10px;">
+                    {% for i in range(1, 6) %}
+                    <label style="cursor: pointer;">
+                        <input type="radio" name="rating" value="{{ i }}" required style="display: none;" onchange="updateStars({{ i }})">
+                        <span class="star" data-value="{{ i }}" style="font-size: 24px; color: #2d381e; transition: color 0.2s;">★</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Details</label>
+                <textarea name="message" class="form-control" rows="6" required placeholder="Tell us more about your experience..." style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px; resize: vertical;"></textarea>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;">
+                <a href="{{ url_for('founder_dashboard') }}" style="background: transparent; color: #94a3b8; border: 1px solid #475569; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; display: inline-block;">
+                    Cancel
+                </a>
+                <button type="submit" class="btn-primary-custom">
+                    Submit Feedback
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function updateStars(rating) {
+    const stars = document.querySelectorAll('.star');
+    stars.forEach((star, index) => {
+        if (index < rating) {
+            star.style.color = '#bef264';
+        } else {
+            star.style.color = '#2d381e';
+        }
+    });
+}
+
+// Make stars clickable
+document.querySelectorAll('.star').forEach(star => {
+    star.addEventListener('click', function() {
+        const value = parseInt(this.getAttribute('data-value'));
+        document.querySelector(`input[value="${value}"]`).checked = true;
+        updateStars(value);
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,265 @@
+{% extends "validator/base.html" %}
+
+{% block title %}Dashboard - Validator{% endblock %}
+
+{% block extra_css %}
+<style>
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 800;
+    color: #3b82f6;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    color: #94a3b8;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.expertise-badge {
+    background: rgba(190, 242, 100, 0.1);
+    color: #bef264;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #bef264;
+    display: inline-block;
+}
+
+.recent-section {
+    background: rgba(30, 30, 30, 0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ideas-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ideas-table th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    color: #94a3b8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ideas-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.ideas-table tr:hover {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-pending {
+    background: rgba(250, 204, 21, 0.1);
+    color: #facc15;
+    border: 1px solid #facc15;
+}
+
+.status-approved {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+    border: 1px solid #22c55e;
+}
+
+.status-rejected {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 1px solid #ef4444;
+}
+
+.view-btn {
+    background: transparent;
+    color: #3b82f6;
+    border: 1px solid #3b82f6;
+    padding: 6px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.view-btn:hover {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2 style="margin: 0 0 8px 0; font-size: 28px; font-weight: 700; color: white;">
+        Validator Dashboard
+    </h2>
+    <p style="color: #94a3b8; margin: 0;">Welcome back! Here's your validation overview.</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">💡</div>
+        <div class="stat-value">{{ stats.active }}</div>
+        <div class="stat-label">Active Ideas</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value">{{ stats.completed }}</div>
+        <div class="stat-label">Reviews Completed</div>
+    </div>
+    
+    <div class="stat-card" style="background: linear-gradient(135deg, rgba(190, 242, 100, 0.1) 0%, rgba(132, 204, 22, 0.05) 100%); border-color: rgba(190, 242, 100, 0.2);">
+        <div class="stat-icon" style="background: rgba(190, 242, 100, 0.2);">🎯</div>
+        <div class="stat-label" style="margin-bottom: 12px;">Your Expertise</div>
+        <span class="expertise-badge">{{ stats.expertise }}</span>
+    </div>
+</div>
+
+<!-- Recent Ideas Section -->
+<div class="recent-section">
+    <h3 class="section-title">
+        <span>📋</span>
+        <span>Recent Ideas</span>
+    </h3>
+    
+    {% if ideas|length == 0 %}
+    <div class="empty-state">
+        <div style="font-size: 50px; margin-bottom: 15px;">🔍</div>
+        <h4 style="color: white; margin-bottom: 8px;">No ideas to review yet</h4>
+        <p>New ideas matching your expertise will appear here.</p>
+    </div>
+    {% else %}
+    <table class="ideas-table">
+        <thead>
+            <tr>
+                <th>Idea Title</th>
+                <th>Founder</th>
+                <th>Field</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for idea in ideas %}
+            <tr>
+                <td style="color: white; font-weight: 600;">{{ idea.idea_title }}</td>
+                <td style="color: #cbd5e1;">{{ idea.full_name }}</td>
+                <td>
+                    <span style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; padding: 4px 10px; border-radius: 8px; font-size: 11px;">
+                        {{ idea.field }}
+                    </span>
+                </td>
+                <td>
+                    {% if idea.status == 'Pending' %}
+                    <span class="status-badge status-pending">Pending</span>
+                    {% elif idea.status == 'Approved' %}
+                    <span class="status-badge status-approved">Approved</span>
+                    {% else %}
+                    <span class="status-badge status-rejected">Rejected</span>
+                    {% endif %}
+                </td>
+                <td style="color: #94a3b8; font-size: 13px;">
+                    {{ idea.created_at.strftime('%b %d, %Y') if idea.created_at else 'N/A' }}
+                </td>
+                <td>
+                    {% if idea.status == 'Pending' %}
+                    <a href="{{ url_for('validator_active_ideas') }}" class="view-btn">Review →</a>
+                    {% else %}
+                    <a href="{{ url_for('validator_past_ideas') }}" class="view-btn">View</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+<!-- Quick Actions -->
+<div style="margin-top: 30px; display: flex; gap: 15px;">
+    <a href="{{ url_for('validator_active_ideas') }}" style="flex: 1; text-decoration: none;">
+        <div style="background: linear-gradient(90deg, #3b82f6, #2563eb); color: white; padding: 20px; border-radius: 12px; text-align: center; font-weight: 700; transition: all 0.2s; cursor: pointer;">
+            <div style="font-size: 24px; margin-bottom: 8px;">💡</div>
+            View Active Ideas
+        </div>
+    </a>
+    
+    <a href="{{ url_for('validator_past_ideas') }}" style="flex: 1; text-decoration: none;">
+        <div style="background: rgba(30, 30, 30, 0.6); color: white; padding: 20px; border-radius: 12px; text-align: center; font-weight: 700; border: 1px solid #333; transition: all 0.2s; cursor: pointer;">
+            <div style="font-size: 24px; margin-bottom: 8px;">📜</div>
+            Past Reviews
+        </div>
+    </a>
+</div>
+{% endblock %}

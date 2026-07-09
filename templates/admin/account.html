@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block title %}Account Settings{% endblock %}
+{% block content %}
+<h2 class="mb-4">Account Settings</h2>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">Profile Details</div>
+<div class="card-body">
+<form>
+<div class="mb-3">
+<label class="form-label">Full Name</label>
+<input type="text" class="form-control" value="System Admin">
+</div>
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email" class="form-control" value="admin@validator.com">
+</div>
+<button type="submit" class="btn btn-primary">Save Changes</button>
+</form>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">Security</div>
+<div class="card-body">
+<form>
+<div class="mb-3">
+<label class="form-label">Current Password</label>
+<input type="password" class="form-control">
+</div>
+<div class="mb-3">
+<label class="form-label">New Password</label>
+<input type="password" class="form-control">
+</div>
+<button type="submit" class="btn btn-primary">Update Password</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

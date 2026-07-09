@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h2 class="mb-4">User Analytics Dashboard</h2>
+<div class="row">
+<div class="col-md-4 mb-3">
+<div class="card text-center">
+<div class="card-body">
+<h3 class="text-primary">{{ total_users }}</h3>
+<p>Total Founders</p>
+</div>
+</div>
+</div>
+<div class="col-md-4 mb-3">
+<div class="card text-center">
+<div class="card-body">
+<h3 class="text-success">{{ total_validators }}</h3>
+<p>Total Validators</p>
+</div>
+</div>
+</div>
+<div class="col-md-4 mb-3">
+<div class="card text-center">
+<div class="card-body">
+<h3 class="text-info">{{ total_users + total_validators }}</h3>
+<p>Total System Users</p>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

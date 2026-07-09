@@ -1,0 +1,117 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Validators{% endblock %}
+
+{% block content %}
+<div style="max-width: 1400px; margin: 0 auto;">
+    <h2 style="margin-bottom: 10px;">Validators Management</h2>
+    <p style="color: #64748b; margin-bottom: 30px;">Add new validators and manage approval status.</p>
+    
+    <div class="card mb-4">
+        <div class="card-header" style="background: #f8fafc; font-weight: 600;">
+            <i class="fas fa-user-plus"></i> Add New Validator
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_validators') }}">
+                <input type="hidden" name="action" value="add">
+                
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="email" name="email" class="form-control" placeholder="Email" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="contact" class="form-control" placeholder="Contact" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="address" class="form-control" placeholder="Address" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="username" class="form-control" placeholder="Username" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="password" name="password" class="form-control" placeholder="Password" required>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="expertise" class="form-control" required>
+                            <option value="">Select Expertise</option>
+                            {% for exp in expertise_list %}
+                                <option value="{{ exp.name }}">{{ exp.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" name="experience" class="form-control" placeholder="Years of Experience" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Add Validator
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <h4 style="margin-bottom: 20px;">All Validators</h4>
+    
+    {% if validators %}
+        <div class="row g-3">
+            {% for validator in validators %}
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 style="margin-bottom: 10px;">{{ validator.name }}</h5>
+                            <p style="margin: 5px 0; font-size: 14px;"><strong>Email:</strong> {{ validator.email }}</p>
+                            <p style="margin: 5px 0; font-size: 14px;"><strong>Expertise:</strong> {{ validator.expertise }}</p>
+                            <p style="margin: 5px 0; font-size: 14px;"><strong>Experience:</strong> {{ validator.experience }} years</p>
+                            <p style="margin: 10px 0;">
+                                <strong>Status:</strong>
+                                {% if validator.status == 'Approved' %}
+                                    <span class="badge bg-success">✔ Active</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">⏳ Pending</span>
+                                {% endif %}
+                            </p>
+                            
+                            {% if validator.status != 'Approved' %}
+                                <form method="POST" action="{{ url_for('admin_validators') }}" onsubmit="return handleApprove(this, {{ validator.id }})">
+                                    <input type="hidden" name="action" value="approve">
+                                    <input type="hidden" name="validator_id" value="{{ validator.id }}">
+                                    
+                                    <button type="submit" class="btn btn-primary btn-sm" id="btn-{{ validator.id }}">
+                                        <span id="spinner-{{ validator.id }}" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                        <span id="text-{{ validator.id }}"><i class="fas fa-check"></i> Approve</span>
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">No validators registered yet.</div>
+    {% endif %}
+</div>
+
+<script>
+function handleApprove(form, id) {
+    const btn = document.getElementById('btn-' + id);
+    const spinner = document.getElementById('spinner-' + id);
+    const text = document.getElementById('text-' + id);
+
+    // Disable button to prevent double clicks
+    btn.classList.add('disabled');
+    btn.style.pointerEvents = 'none';
+
+    // Show spinner and change text
+    spinner.classList.remove('d-none');
+    text.innerHTML = ' Sending Email...';
+
+    return true; // Allow form submission
+}
+</script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Platform Settings{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+    <h2 style="margin-bottom: 10px;">Platform Settings</h2>
+    <p style="color: #64748b; margin-bottom: 30px;">Configure scoring system and platform parameters.</p>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-bottom py-3">
+            <h5 class="mb-0 fw-bold text-dark">
+                <i class="fas fa-star text-warning me-2"></i> Scoring System Configuration
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-600 text-dark">Maximum Score per Criterion</label>
+                    <input type="number" name="max_score" value="{{ settings.max_score }}" min="5" max="100" required class="form-control" style="padding: 12px;">
+                    <div class="form-text text-muted">Allowed range: 5-100 points</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-600 text-dark">Scale Type</label>
+                    <select name="scale_type" class="form-select" style="padding: 12px;">
+                        <option value="points" {% if settings.scale_type == 'points' %}selected{% endif %}>Points</option>
+                        <option value="percentage" {% if settings.scale_type == 'percentage' %}selected{% endif %}>Percentage</option>
+                    </select>
+                </div>
+
+                <div class="p-4 rounded-3 border mb-4" style="background-color: #f8fafc;">
+                    <h6 class="fw-bold text-primary mb-3">Current Configuration</h6>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small uppercase fw-bold">Max Score</p>
+                            <p class="h5 mb-0 text-dark">{{ settings.max_score }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small uppercase fw-bold">Scale Type</p>
+                            <p class="h5 mb-0 text-dark">{{ settings.scale_type|capitalize }}</p>
+                        </div>
+                    </div>
+                    <hr class="my-3 opacity-10">
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-info-circle me-1"></i> This setting applies to all validators when scoring startup ideas.
+                    </p>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold shadow-sm">
+                    <i class="fas fa-save me-2"></i> Save Settings
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

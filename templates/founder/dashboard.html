@@ -1,0 +1,120 @@
+{% extends "founder/base.html" %}
+
+{% block title %}Founder Dashboard{% endblock %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 0 auto;">
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px; border-bottom: 1px solid #1f2937; padding-bottom: 20px;">
+        <div>
+            <h1 style="font-size: 28px; font-weight: 800; color: #ffffff; margin: 0 0 5px 0;">Dashboard Overview</h1>
+            <p style="font-size: 14px; color: #94a3b8; margin: 0;">Manage your startups and track validation progress.</p>
+        </div>
+        <a href="{{ url_for('founder_create_idea') }}" class="btn-primary-custom" style="text-decoration: none;">
+            + Create New Idea
+        </a>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💡</div>
+            <div>
+                <div class="stat-value">{{ stats.total }}</div>
+                <div class="stat-label">Total Ideas</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div>
+                <div class="stat-value">{{ stats.validated }}</div>
+                <div class="stat-label">Validated</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div>
+                <div class="stat-value">{{ stats.pending }}</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div>
+                <div class="stat-value">-</div>
+                <div class="stat-label">Avg Score</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="section-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 class="card-title" style="margin: 0;">Recent Activity</h3>
+            <a href="{{ url_for('founder_my_ideas') }}" style="font-size: 13px; color: #bef264; text-decoration: none; font-weight: 600;">
+                View All
+            </a>
+        </div>
+        
+        {% if recent_ideas %}
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                {% for idea in recent_ideas %}
+                <div style="background: #0c0f04; padding: 16px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #1f2915;">
+                    <div>
+                        <div style="font-size: 15px; font-weight: 600; color: #e2e8f0; margin-bottom: 4px;">
+                            {{ idea.idea_title }}
+                        </div>
+                        <div style="font-size: 12px; color: #64748b;">
+                            {{ idea.created_at.strftime('%b %d, %Y') if idea.created_at else 'Just now' }}
+                        </div>
+                    </div>
+                    <span class="status-badge status-{{ idea.status.lower() if idea.status else 'pending' }}">
+                        {{ idea.status or 'Pending' }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 40px 20px; color: #64748b;">
+                <div style="font-size: 40px; margin-bottom: 15px;">🚀</div>
+                <h3 style="color: #ffffff; margin: 0 0 10px 0;">No ideas submitted yet</h3>
+                <p style="margin: 0; max-width: 400px; margin-left: auto; margin-right: auto;">
+                    Ready to launch your startup journey? Submit your first innovation for validation.
+                </p>
+                <a href="{{ url_for('founder_create_idea') }}" class="btn-primary-custom" style="text-decoration: none; margin-top: 20px; display: inline-block;">
+                    Submit Your First Idea
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Founder Resources -->
+    <div class="section-card">
+        <h3 class="card-title">Founder Resources</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 15px; padding: 16px; background: #0c0f04; border-radius: 8px; border: 1px solid #1f2915; cursor: pointer;">
+                <div style="width: 40px; height: 40px; background: #1f2915; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 18px;">
+                    📚
+                </div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 600; color: #e2e8f0;">Pitch Deck Guide</div>
+                    <div style="font-size: 12px; color: #94a3b8; margin-top: 2px;">Master the art of pitching.</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 15px; padding: 16px; background: #0c0f04; border-radius: 8px; border: 1px solid #1f2915; cursor: pointer;">
+                <div style="width: 40px; height: 40px; background: #1f2915; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 18px;">
+                    ⚖️
+                </div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 600; color: #e2e8f0;">Legal Checklist</div>
+                    <div style="font-size: 12px; color: #94a3b8; margin-top: 2px;">Essential documents for launch.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

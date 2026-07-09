@@ -1,0 +1,106 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="card-header-custom">
+    <h2>Dashboard Overview</h2>
+    <button class="btn btn-primary" onclick="location.reload()">
+        <i class="fas fa-sync-alt"></i> Refresh
+    </button>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stats-card" style="border-left-color: #6c5ce7;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Ideas</p>
+                    <h3 class="mb-0">{{ stats.total_ideas }}</h3>
+                </div>
+                <div style="font-size: 30px;">💡</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card" style="border-left-color: #00cec9;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Validators</p>
+                    <h3 class="mb-0">{{ stats.total_validators }}</h3>
+                </div>
+                <div style="font-size: 30px;">🛡️</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card" style="border-left-color: #fdcb6e;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Pending Reviews</p>
+                    <h3 class="mb-0">{{ stats.pending_ideas }}</h3>
+                </div>
+                <div style="font-size: 30px;">⏳</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card" style="border-left-color: #00b894;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Users</p>
+                    <h3 class="mb-0">{{ stats.total_users }}</h3>
+                </div>
+                <div style="font-size: 30px;">👥</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-clock"></i> Recent Activity</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_ideas %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Founder</th>
+                                    <th>Idea Title</th>
+                                    <th>Status</th>
+                                    <th>Submitted</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for idea in recent_ideas %}
+                                <tr>
+                                    <td>{{ idea.full_name }}</td>
+                                    <td>{{ idea.idea_title }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if idea.status == 'Approved' else 'warning' if idea.status == 'Pending' else 'secondary' }}">
+                                            {{ idea.status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ idea.created_at.strftime('%b %d, %Y') if idea.created_at else 'N/A' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No recent activity</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

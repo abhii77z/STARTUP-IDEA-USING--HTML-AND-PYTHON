@@ -1,0 +1,116 @@
+{% extends "founder/base.html" %}
+
+{% block title %}Create New Idea{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="background: #141a0f; border-radius: 16px; padding: 40px; border: 1px solid #2d381e;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="margin: 0 0 10px 0; color: #bef264; font-size: 28px; font-weight: 800;">Launch Your Idea 🚀</h2>
+            <p style="margin: 0; color: #94a3b8; font-size: 14px;">Submit your innovation details below for validation</p>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <!-- Personal Details Section -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #bef264; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                    Personal Details
+                </h3>
+                <div style="background: rgba(20,26,15,0.4); padding: 20px; border-radius: 12px; border: 1px solid #2d381e;">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Full Name *</label>
+                            <input type="text" name="fullName" class="form-control" required style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Email Address *</label>
+                            <input type="email" name="email" class="form-control" required style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Phone Number *</label>
+                            <input type="tel" name="phone" class="form-control" required style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Education</label>
+                            <select name="education" class="form-select" style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                                <option value="UG">UG</option>
+                                <option value="PG">PG</option>
+                                <option value="PhD">PhD</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Age</label>
+                            <input type="number" name="age" class="form-control" style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Address</label>
+                            <textarea name="address" class="form-control" rows="2" style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Idea Details Section -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #bef264; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                    Idea Details
+                </h3>
+                <div style="background: rgba(20,26,15,0.4); padding: 20px; border-radius: 12px; border: 1px solid #2d381e;">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Idea Title *</label>
+                            <input type="text" name="name" class="form-control" required style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Field of Idea *</label>
+                            <select name="field" class="form-select" required style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                                <option value="">Select Field</option>
+                                {% for exp in expertise_list %}
+                                    <option value="{{ exp.name }}">{{ exp.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Describe Your Idea *</label>
+                            <textarea name="message" class="form-control" rows="6" required placeholder="Problem statement, solution, target audience..." style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Attachments Section -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #bef264; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                    Attachments
+                </h3>
+                <div style="background: rgba(20,26,15,0.4); padding: 20px; border-radius: 12px; border: 1px solid #2d381e;">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Upload Idea File</label>
+                            <input type="file" name="ideaFile" class="form-control" style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: #e2e8f0; font-weight: 600;">Supporting Documents</label>
+                            <input type="file" name="documentFile" class="form-control" style="background: #0c0f04; border: 1px solid #475569; color: white; padding: 12px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="btn-primary-custom" style="width: 100%; height: 56px; font-size: 1.1rem;">
+                <i class="fas fa-paper-plane"></i> Submit Idea
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

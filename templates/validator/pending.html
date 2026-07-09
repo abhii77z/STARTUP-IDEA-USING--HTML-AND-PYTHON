@@ -1,0 +1,19 @@
+{% extends "validator/base.html" %}
+
+{% block title %}Pending Approval{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 100px auto; text-align: center;">
+    <div class="card-custom" style="padding: 60px;">
+        <i class="fas fa-hourglass-half" style="font-size: 64px; color: #facc15; margin-bottom: 24px;"></i>
+        <h2 style="margin-bottom: 16px;">Account Pending Approval</h2>
+        <p style="color: #94a3b8; font-size: 16px; line-height: 1.6;">
+            Your validator account is currently under review by our admin team. 
+            You will receive an email notification once your account is approved.
+        </p>
+        <p style="color: #6b7280; margin-top: 20px;">
+            Thank you for your patience!
+        </p>
+    </div>
+</div>
+{% endblock %}
